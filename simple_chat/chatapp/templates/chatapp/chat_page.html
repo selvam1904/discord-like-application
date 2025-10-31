@@ -1,0 +1,25 @@
+<h1>Simple Shoutbox</h1>
+
+<p>Hello, {{ user.username }}! <a href="{% url 'logout' %}">Logout</a></p>
+
+<hr>
+
+<div id="message-list" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px;">
+    {% for msg in messages %}
+        <div>
+            <strong>{{ msg.user.username }}</strong> 
+            <span style="font-size: 0.8em; color: gray;">[{{ msg.timestamp|date:"Y-m-d H:i" }}]</span>
+            <p style="margin-top: 0;">{{ msg.content }}</p>
+        </div>
+    {% empty %}
+        <p>No messages yet. Be the first to say something!</p>
+    {% endfor %}
+</div>
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send</button>
+</form>
